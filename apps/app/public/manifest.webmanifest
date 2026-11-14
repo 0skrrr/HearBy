@@ -1,0 +1,13 @@
+{
+  "name": "HearBy",
+  "short_name": "HearBy",
+  "description": "See how sound sounds.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1d1d11",
+  "theme_color": "#1d1d11",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detrio — Voice Line Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Voice Line — prototype</h1>
+    <p class="intro">
+      The line shows <b>how</b> something is said. It's driven by the full Detrio <code>SoundFeatures</code> contract:
+      all 8 elements plus source and spatial. Each one changes a different part of the picture. A small tone guess
+      appears only as a hint, because the cues are reliable and the guess is not.
+    </p>
+
+    <section class="controls">
+      <div class="control-group" id="demo-buttons">
+        <span class="group-label">Demo voices</span>
+      </div>
+      <div class="control-group">
+        <span class="group-label">Live</span>
+        <label class="file-button" for="file-input">Upload audio</label>
+        <input id="file-input" type="file" accept="audio/*">
+        <button id="microphone-button">Microphone</button>
+        <button id="stop-button" class="stop">Stop</button>
+        <button id="camera-button" title="Shows the camera full screen with the graph in the bottom right">Camera overlay</button>
+        <button id="subtitles-button" title="Live subtitles from the browser's speech recognition">Subtitles</button>
+        <select id="subtitle-language" aria-label="Subtitle language"></select>
+      </div>
+      <div class="control-group">
+        <button id="speaker-button" class="on">Sound on</button>
+        <button id="room-noise-button" title="Adds room noise: changes Texture">Background noise</button>
+        <button id="move-speaker-button" title="Pans the demo speaker left and right: changes Spatial">Move speaker</button>
+        <button id="reduce-motion-button" title="Fewer flashes and softer motion">Reduce motion</button>
+        <button id="customize-toggle">🎨 Customize look</button>
+      </div>
+    </section>
+
+    <section class="customize-panel" id="customize-panel">
+      <div class="customize-row">
+        <div class="customize-field">
+          <span>Presets</span>
+          <div class="segmented">
+            <button data-preset="default">Default</button>
+            <button data-preset="minimal">Minimal</button>
+            <button data-preset="lowStimulation">Low stimulation</button>
+            <button data-preset="smartGlasses">Smart glasses</button>
+            <button data-preset="highContrast">High contrast</button>
+            <button data-preset="playful">Playful</button>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="customize-row">
+        <div class="customize-field">
+          <span>Line style</span>
+          <div class="segmented" data-look-choice="lineStyle">
+            <button data-value="ribbon">Ribbon</button>
+            <button data-value="line">Thin line</button>
+            <button data-value="beads">Beads</button>
+            <button data-value="particles">Particles</button>
+            <button data-value="mirror">Mirrored wave</button>
+          </div>
+        </div>
+        <div class="customize-field">
+          <span>Background</span>
+          <div class="segmented" data-look-choice="theme">
+            <button data-value="dark">Dark</button>
+            <button data-value="light">Light</button>
+            <button data-value="black">Black</button>
+            <button data-value="highContrast">High contrast</button>
+          </div>
+        </div>
+        <div class="customize-field">
+          <span>Tension colours</span>
+          <div class="segmented" data-look-choice="tensionScale">
+            <button data-value="brand">Detrio</button>
+            <button data-value="coolToOrange">Cool → orange</button>
+            <button data-value="tealToCoral">Teal → coral</button>
+            <button data-value="singleHue">Single orange</button>
+            <button data-value="highContrast">High contrast</button>
+          </div>
+        </div>
+        <div class="customize-field">
+          <span>Tone guess colours</span>
+          <div class="segmented" data-look-choice="palette">
+            <button data-value="default">Default</button>
+            <button data-value="colorBlindSafe">Colour-blind safe</button>
+            <button data-value="pastel">Soft pastel</button>
+            <button data-value="singleColor">One colour</button>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="customize-row">
+        <label class="customize-field">
+          <span>Thickness <b id="slider-value-thickness"></b></span>
+          <input type="range" min="0.3" max="2" step="0.05" data-look-slider="thickness">
+        </label>
+        <label class="customize-field">
+          <span>Scroll speed <b id="slider-value-scrollSpeed"></b></span>
+          <input type="range" min="0.4" max="2" step="0.05" data-look-slider="scrollSpeed">
+        </label>
+        <label class="customize-field">
+          <span>Glow <b id="slider-value-glow"></b></span>
+          <input type="range" min="0" max="2" step="0.05" data-look-slider="glow">
+        </label>
+        <label class="customize-field">
+          <span>Edge jaggedness <b id="slider-value-jaggedness"></b></span>
+          <input type="range" min="0" max="2" step="0.05" data-look-slider="jaggedness">
+        </label>
+        <label class="customize-field">
+          <span>Pitch range (zoom) <b id="slider-value-pitchZoom"></b></span>
+          <input type="range" min="0.6" max="2" step="0.05" data-look-slider="pitchZoom">
+        </label>
+        <div class="customize-field">
+          <span>Show</span>
+          <label class="switch"><input type="checkbox" data-look-switch="showGrid">Grid & Hz labels</label>
+          <label class="switch"><input type="checkbox" data-look-switch="showBeats">Beat marks</label>
+          <label class="switch"><input type="checkbox" data-look-switch="showPauses">Pause labels & dividers</label>
+        </div>
+        <div class="customize-field">
+          <span>&nbsp;</span>
+          <label class="switch"><input type="checkbox" data-look-switch="showRings">Pulse rings</label>
+          <label class="switch"><input type="checkbox" data-look-switch="showArrow">Rising/falling arrow</label>
+          <label class="switch"><input type="checkbox" data-look-switch="showEmotionLabel">Tone guess hint</label>
+          <label class="switch"><input type="checkbox" data-look-switch="showPerson">Person silhouette (scene views)</label>
+        </div>
+      </div>
+    </section>
+
+    <nav class="view-picker" id="view-buttons">
+      <span class="group-label">View</span>
+    </nav>
+
+    <section class="workspace">
+      <div>
+        <div class="stage">
+          <canvas id="stage-canvas"></canvas>
+          <div class="stage-overlay">
+            <span class="chip">Source: <b id="source-name">—</b> · Detected: <b id="detected-source">silence</b></span>
+            <div class="tone-hint" id="tone-hint" hidden>
+              <span class="tone-hint-dot" id="tone-hint-dot"></span>
+              <span id="tone-hint-text"></span>
+            </div>
+          </div>
+          <div class="phrase-banner" id="phrase-banner"></div>
+          <div class="stage-hint" id="stage-hint">Choose a demo voice above to see the line move.</div>
+          <div class="tone-line-hint" id="stage-tone-hint" aria-live="polite" hidden></div>
+          <div class="subtitles" id="stage-subtitles" aria-live="polite" hidden>
+            <span class="subtitle-final"></span> <span class="subtitle-interim"></span><span class="subtitle-note"></span>
+          </div>
+        </div>
+        <div class="tension-legend">
+          <span class="tension-legend-label">colour = voice tension</span>
+          <span>relaxed</span>
+          <i class="tension-legend-scale" id="tension-legend-scale"></i>
+          <span>tense</span>
+          <button class="toggle on" data-mapping="tension">on</button>
+        </div>
+        <div class="input-note" id="input-note"></div>
+        <div class="view-description" id="view-description"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Tone guess <button class="toggle on" data-mapping="emotion">on</button></h3>
+          <p class="tone-summary" id="tone-summary">No guess yet.</p>
+          <p class="fine-print">
+            A guess from the voice cues over the last ~2.5 s about how something <i>sounds</i>, not how the person
+            feels. It is often wrong; the line itself shows the reliable cues.
+          </p>
+          <details class="tone-details">
+            <summary>show all guesses</summary>
+            <div id="emotion-bars"></div>
+          </details>
+        </div>
+        <div class="panel">
+          <h3>Words + voice</h3>
+          <div class="segmented tone-modes">
+            <button data-tone-mode="off">Off</button>
+            <button data-tone-mode="browser">In this browser</button>
+            <button data-tone-mode="ai">+ AI check</button>
+          </div>
+          <p class="fine-print" id="tone-status"></p>
+          <form class="tone-test" id="tone-test-form">
+            <input id="tone-test-input" type="text" placeholder="Type a line to test the words" autocomplete="off">
+            <button type="submit">Check</button>
+          </form>
+          <ol class="tone-lines" id="tone-lines"></ol>
+        </div>
+        <div class="panel">
+          <h3>Spatial · where it comes from</h3>
+          <canvas id="direction-dial"></canvas>
+          <p class="fine-print" id="direction-text">One channel: direction unknown.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="element-cards" id="element-cards"></section>
+
+    <details>
+      <summary>Live <code>SoundFeatures</code> object (same shape as <code>packages/core/src/types.ts</code>)</summary>
+      <pre id="raw-features"></pre>
+    </details>
+  </main>
+
+  <div class="camera-view" id="camera-view" hidden>
+    <video id="camera-video" playsinline muted autoplay></video>
+    <div class="camera-toolbar" id="camera-toolbar">
+      <button id="camera-exit-button">Exit</button>
+      <button id="camera-microphone-button">Microphone</button>
+      <button id="camera-flip-button" hidden>Flip camera</button>
+      <button id="camera-subtitles-button">Subtitles</button>
+    </div>
+    <div class="tone-line-hint camera-tone-hint" id="camera-tone-hint" aria-live="polite" hidden></div>
+    <div class="subtitles camera-subtitles" id="camera-subtitles" aria-live="polite" hidden>
+      <span class="subtitle-final"></span> <span class="subtitle-interim"></span><span class="subtitle-note"></span>
+    </div>
+    <p class="camera-note" id="camera-note"></p>
+    <p class="camera-rotate-hint">Turn your phone sideways.</p>
+    <div class="camera-graph-slot" id="camera-graph-slot"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

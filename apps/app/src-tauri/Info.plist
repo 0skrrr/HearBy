@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>HearBy shows the camera picture behind the sound graph.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>HearBy turns speech into live subtitles.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>HearBy listens to the sound around you to draw it as a graph.</string>
+</dict>
+</plist>
